@@ -44,9 +44,9 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/vite": "4.2.4",
     "@tanstack/react-query": "5.100.1",
-    "@tanstack/react-router": "1.168.25",
-    "@tanstack/react-start": "1.167.50",
-    "@tanstack/router-plugin": "1.167.28",
+    "@tanstack/react-router": "1.170.42",
+    "@tanstack/react-start": "1.168.61",
+    "@tanstack/router-plugin": "1.168.43",
     "ai": "6.0.193",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -89,15 +89,6 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "7.3.2"
-  },
-  "overrides": {
-    "@tanstack/start-plugin-core": "1.169.6",
-    "@tanstack/react-start-client": "1.166.43",
-    "@tanstack/react-start-server": "1.166.44",
-    "@tanstack/start-client-core": "1.167.20",
-    "@tanstack/start-server-core": "1.167.22",
-    "@tanstack/router-core": "1.168.17",
-    "@tanstack/router-generator": "1.166.36"
+    "vite": "7.3.8"
   }
 }
