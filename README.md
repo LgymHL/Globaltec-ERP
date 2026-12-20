@@ -3,7 +3,29 @@
 ERP de demonstração feito para a **Globaltec Educacional** (consultoria da Equipe V3, Uniceuma, 2026),
 com o **Kosmus**, uma IA que responde perguntas sobre projetos, tarefas, compras, equipe e sobre a empresa.
 
-Prototipado originalmente no Lovable e depois migrado para um projeto independente, hospedável na Vercel.
+Prototipado originalmente no Lovable e depois migrado para um projeto independente, hospedado na Vercel.
+
+**🔗 Site no ar: https://globaltec-erp.vercel.app**
+
+Para entrar, use uma das contas de demonstração (senha **12345678**) ou o botão
+**Continuar com Google**, que entra como Administrador. Todos os dados são fictícios.
+
+| Perfil        | Email                            |
+| ------------- | -------------------------------- |
+| Administrador | `gabriel.paiva@globaltec.com.br` |
+| Gestor        | `rodrigo.lima@globaltec.com.br`  |
+| Funcionário   | `ana.martins@globaltec.com.br`   |
+
+## Destaques
+- **Kosmus no painel lateral:** abre pelo botão do canto, sem sair da tela; tem a lista das conversas
+  ("Minhas conversas") e um botão para abrir em tela cheia.
+- **Falar em vez de digitar:** botão de microfone no chat (reconhecimento de voz do próprio navegador;
+  funciona no Chrome, Edge e Safari — no Firefox o botão não aparece).
+- **Celular e tablet:** menu na parte de baixo da tela (Início, Projetos, Tarefas, Ponto e Mais),
+  no lugar do menu lateral.
+- **Tema claro e escuro**, logo da Globaltec em SVG e ícone do Kosmus desenhado no Figma.
+- **Sempre na versão nova:** depois de uma publicação, se o navegador tiver guardado a versão antiga,
+  o site recarrega sozinho uma vez.
 
 ## Como funciona
 
@@ -51,7 +73,7 @@ A chave da IA fica só no servidor. Há um limite de perguntas por visitante, pa
 | `@lovable.dev/vite-tanstack-config`       | `vite.config.ts` próprio                           |
 | Cloudflare Workers (`wrangler.jsonc`)     | Nitro → Vercel                                     |
 | Integração Supabase (não usada)           | Removida                                           |
-| Logo no CDN do Lovable                    | `public/globaltec-logo.png`                        |
+| Logo no CDN do Lovable                    | `public/globaltec-logo.png` e `globaltec-mark.svg` |
 | —                                         | Limite de uso e mensagens de erro claras na IA     |
 
 ## Rodar no computador
@@ -85,12 +107,20 @@ Ajustes feitos para isso:
 - recarregar (F5) não pisca mais a tela de login nem perde a página atual;
 - depois do login, o sistema volta para a página que o usuário tentou abrir.
 
-## Publicar na Vercel
+## Publicação
 
-1. Suba esta pasta para um repositório no GitHub.
-2. Na Vercel: **Add New → Project**, importe o repositório (a Vercel detecta o build sozinha).
-3. Em **Settings → Environment Variables**, cadastre `AI_API_KEY` (e, se quiser, `AI_MODEL`, `AI_BASE_URL`, `AI_RATE_LIMIT`).
-4. Faça o deploy.
+O site está na Vercel e ligado a este repositório: **cada `git push` na branch `main` publica
+uma versão nova sozinho** (leva cerca de 1 minuto).
+
+```bash
+git add .
+git commit -m "O que mudou"
+git push
+```
+
+A chave da IA (`AI_API_KEY`) fica cadastrada na Vercel, em **Settings → Environment Variables**,
+e no arquivo `.env` do computador. Nenhum dos dois vai para o GitHub. As variáveis opcionais são
+`AI_MODEL`, `AI_BASE_URL` e `AI_RATE_LIMIT` (veja o `.env.example`).
 
 ### Trocar de provedor de IA
 
