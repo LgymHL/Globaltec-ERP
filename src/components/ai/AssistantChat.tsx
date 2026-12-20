@@ -2,7 +2,10 @@ import { useChat } from "@ai-sdk/react";
 import { KosmusIcon } from "@/components/brand/KosmusIcon";
 import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Send, Plus, MessageSquare, Trash2, Check, X, Wrench } from "lucide-react";
+import { Send, Plus, MessageSquare, Trash2, Check, X, Wrench, History, Maximize2, ArrowLeft, Mic, Square } from "lucide-react";
+import { toast } from "sonner";
+import { useSpeechToText } from "@/hooks/use-speech-to-text";
+import { Link } from "@tanstack/react-router";
 import ReactMarkdown from "react-markdown";
 import { useAssistant } from "@/context/AssistantContext";
 import { useUser } from "@/context/UserContext";
@@ -70,8 +73,43 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
   }, [messages, status, threadId, setThreadMessages, thread?.messages.length]);
 
   const [input, setInput] = useState("");
+  const [showHistory, setShowHistory] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // Ao trocar de conversa, volta para as mensagens.
+  useEffect(() => setShowHistory(false), [threadId]);
+
+  // O campo cresce com o texto (até ~5 linhas). Antes ele tinha altura fixa
+  // e o Windows mostrava uma barra de rolagem com setinhas ao lado do botão.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    const max = 128;
+    el.style.height = `${Math.min(el.scrollHeight, max)}px`;
+    el.style.overflowY = el.scrollHeight > max ? "auto" : "hidden";
+  }, [input]);
+
+  // Voz → texto: o que a pessoa fala entra no campo, depois do que já estava escrito.
+  const voiceBase = useRef("");
+  const voice = useSpeechToText({
+    onText: (text) => setInput(voiceBase.current ? `${voiceBase.current} ${text}` : text),
+    onError: (message) => toast.error(message),
+  });
+  function toggleVoice() {
+    if (voice.listening) {
+      voice.stop();
+      inputRef.current?.focus();
+      return;
+    }
+    voiceBase.current = input.trim();
+    voice.start();
+  }
+  // Ao trocar de conversa, para de ouvir.
+  useEffect(() => voice.stop, [threadId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const sortedThreads = useMemo(() => [...threads].sort((a, b) => b.updatedAt - a.updatedAt), [threads]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -132,6 +170,7 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
   function submit(text: string) {
     const v = text.trim();
     if (!v || isBusy) return;
+    if (voice.listening) voice.stop();
     setInput("");
     sendMessage({ text: v });
   }
@@ -183,8 +222,23 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
         </div>
         <div className="flex-1 min-w-0">
           <div className="font-semibold text-sm text-foreground truncate">{thread.title}</div>
-          <div className="text-[11px] text-muted-foreground">Globaltec AI · grounded nos dados do ERP</div>
+          <div className="text-[11px] text-muted-foreground truncate">Kosmus · usa os dados do ERP</div>
         </div>
+        {/* Lista de conversas: sempre no painel; na tela cheia só no celular
+            (no computador a tela cheia já tem a lista do lado). */}
+        <button
+          onClick={() => setShowHistory((v) => !v)}
+          className={cn(
+            "size-8 rounded-md flex items-center justify-center transition-colors",
+            showHistory ? "bg-primary/15 text-primary" : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+            !compact && "md:hidden",
+          )}
+          aria-label="Minhas conversas"
+          aria-pressed={showHistory}
+          title="Minhas conversas"
+        >
+          <History className="size-4" />
+        </button>
         <button
           onClick={handleNew}
           className="size-8 rounded-md hover:bg-primary/10 hover:text-primary flex items-center justify-center text-muted-foreground transition-colors"
@@ -200,6 +254,18 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
         >
           <Trash2 className="size-4" />
         </button>
+        {compact && (
+          <Link
+            to="/assistente/$threadId"
+            params={{ threadId }}
+            onClick={onClose}
+            className="size-8 rounded-md hover:bg-primary/10 hover:text-primary flex items-center justify-center text-muted-foreground transition-colors"
+            aria-label="Abrir em tela cheia"
+            title="Abrir em tela cheia"
+          >
+            <Maximize2 className="size-4" />
+          </Link>
+        )}
         {headerExtra}
         {onClose && (
           <button
@@ -212,8 +278,49 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
         )}
       </div>
 
+      {showHistory && (
+        <div className="flex-1 overflow-y-auto min-h-0 p-3">
+          <button
+            onClick={() => setShowHistory(false)}
+            className="mb-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          >
+            <ArrowLeft className="size-3.5" /> Voltar para a conversa
+          </button>
+          <div className="px-2 pb-2 text-[11px] font-medium text-muted-foreground">
+            Minhas conversas · {sortedThreads.length}
+          </div>
+          <ul className="space-y-1">
+            {sortedThreads.map((t) => {
+              const active = t.id === threadId;
+              const count = t.messages.filter((m) => m.role === "user").length;
+              return (
+                <li key={t.id}>
+                  <button
+                    onClick={() => { onChangeThread(t.id); setShowHistory(false); }}
+                    aria-current={active ? "true" : undefined}
+                    className={cn(
+                      "w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
+                      active ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted",
+                    )}
+                  >
+                    <MessageSquare className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium">{t.title}</span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        {count === 0 ? "Sem perguntas" : count === 1 ? "1 pergunta" : `${count} perguntas`} ·{" "}
+                        {new Date(t.updatedAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "short" })}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
+
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-4 min-h-0">
+      <div ref={scrollRef} className={cn("flex-1 overflow-y-auto px-4 py-4 space-y-4 min-h-0", showHistory && "hidden")}>
         {messages.length === 0 && (
           <div className="flex flex-col items-center text-center pt-8">
             <div className="size-14 rounded-2xl bg-kosmus flex items-center justify-center mb-3">
@@ -354,7 +461,7 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
       </div>
 
       {/* Input */}
-      <div className="border-t border-border p-3 bg-card/60">
+      <div className={cn("border-t border-border p-3 bg-card/60", showHistory && "hidden")}>
         <div className="relative flex items-end gap-2 rounded-xl border border-border bg-background/60 p-2 focus-within:border-primary/50 transition-colors">
           <textarea
             ref={inputRef}
@@ -363,9 +470,35 @@ export function AssistantChat({ threadId, onChangeThread, onClose, headerExtra, 
             onKeyDown={onKey}
             rows={1}
             disabled={isBusy}
-            placeholder="Pergunte sobre projetos, tarefas, compras, estoque..."
-            className="flex-1 bg-transparent resize-none text-sm text-foreground placeholder:text-muted-foreground/70 outline-none max-h-32 px-1 py-1 disabled:opacity-60"
+            placeholder={voice.listening ? "Pode falar, estou ouvindo..." : compact ? "Pergunte ao Kosmus..." : "Pergunte sobre projetos, tarefas, compras, estoque..."}
+            className="flex-1 overflow-hidden bg-transparent resize-none text-sm text-foreground placeholder:text-muted-foreground/70 outline-none max-h-32 px-1 py-1 disabled:opacity-60"
           />
+          {voice.supported && (
+            <button
+              type="button"
+              onClick={toggleVoice}
+              disabled={isBusy}
+              className={cn(
+                "relative size-8 rounded-lg flex items-center justify-center shrink-0 transition-colors disabled:opacity-40",
+                voice.listening
+                  ? "bg-destructive/15 text-destructive"
+                  : "text-muted-foreground hover:bg-primary/10 hover:text-primary",
+              )}
+              aria-label={voice.listening ? "Parar de ouvir" : "Falar em vez de digitar"}
+              aria-pressed={voice.listening}
+              title={voice.listening ? "Parar de ouvir" : "Falar em vez de digitar"}
+            >
+              {voice.listening ? (
+                <>
+                  {/* Anel pulsando: mostra que o microfone está ligado. */}
+                  <span className="absolute inset-0 rounded-lg ring-2 ring-destructive/50 animate-pulse" aria-hidden />
+                  <Square className="size-3.5 fill-current" />
+                </>
+              ) : (
+                <Mic className="size-4" />
+              )}
+            </button>
+          )}
           <button
             onClick={() => submit(input)}
             disabled={!input.trim() || isBusy}

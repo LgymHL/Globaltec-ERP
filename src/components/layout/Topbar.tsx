@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useUser, UserAvatar } from "@/context/UserContext";
+import { useAssistant } from "@/context/AssistantContext";
 import { useTheme } from "@/context/ThemeContext";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -108,7 +109,10 @@ function PageSearch({ profile }: { profile: Parameters<typeof canAccess>[1] }) {
 
 export function Topbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const trail = pageTrail(pathname);
+  const { getThread } = useAssistant();
+  // Em /assistente/<id>, mostra o título da conversa no lugar do código interno.
+  const threadId = pathname.startsWith("/assistente/") ? decodeURIComponent(pathname.slice("/assistente/".length)) : null;
+  const trail = threadId ? ["Assistente IA", getThread(threadId)?.title ?? "Conversa"] : pageTrail(pathname);
   const { current: user, accounts, switchAccount, updateName, updatePhoto, logout } = useUser();
   const { theme, toggle: toggleTheme } = useTheme();
 
@@ -183,7 +187,7 @@ export function Topbar() {
           {trail.map((t, i) => (
             <span key={i} className={cn("flex items-center gap-1.5", i === 0 || i === trail.length - 1 ? "shrink-0" : "hidden xl:flex min-w-20")}>
               {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />}
-              <span className={cn("whitespace-nowrap", i > 0 && i < trail.length - 1 && "truncate max-w-[16rem]", i === trail.length - 1 ? "font-medium text-foreground" : "text-muted-foreground")}>{t}</span>
+              <span className={cn("whitespace-nowrap", i > 0 && "truncate max-w-[16rem]", i === trail.length - 1 ? "font-medium text-foreground" : "text-muted-foreground")}>{t}</span>
             </span>
           ))}
         </div>
