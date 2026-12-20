@@ -1,0 +1,256 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  /* Curvas de movimento (Emil Kowalski): mais firmes que as padrão do navegador.
+     Sobrescrevem as classes ease-out / ease-in-out do Tailwind e criam ease-drawer. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-purple: var(--purple);
+  --color-orange: var(--orange);
+  --color-topbar: var(--topbar);
+  --color-card-alt: var(--card-alt);
+  /* Marca: fundo do "azulejo" do Kosmus e cores do logo simples */
+  --color-kosmus: #0F3354;
+}
+
+:root {
+  --radius: 0.625rem;
+  --brand-mark: #1B4074;
+  --brand-mark-fg: #FFFFFF;
+  /* Globaltec LIGHT palette */
+  --background: oklch(0.985 0.003 250);
+  --foreground: oklch(0.18 0.02 260);
+  --topbar: oklch(1 0 0);
+  --card: oklch(1 0 0);
+  --card-alt: oklch(0.975 0.005 250);
+  --card-foreground: oklch(0.18 0.02 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 260);
+  --primary: oklch(0.55 0.16 240);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.01 250);
+  --secondary-foreground: oklch(0.18 0.02 260);
+  --muted: oklch(0.96 0.008 250);
+  --muted-foreground: oklch(0.50 0.03 250);
+  --accent: oklch(0.94 0.015 240);
+  --accent-foreground: oklch(0.18 0.02 260);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.53 0.13 160);
+  --warning: oklch(0.55 0.12 82);
+  --info: oklch(0.55 0.16 240);
+  --purple: oklch(0.52 0.18 295);
+  --orange: oklch(0.57 0.17 48);
+  --border: oklch(0.90 0.01 250);
+  --input: oklch(0.90 0.01 250);
+  --ring: oklch(0.55 0.16 240);
+  --chart-1: oklch(0.55 0.16 240);
+  --chart-2: oklch(0.65 0.16 160);
+  --chart-3: oklch(0.78 0.16 80);
+  --chart-4: oklch(0.60 0.18 295);
+  --chart-5: oklch(0.60 0.20 25);
+  --sidebar: oklch(0.975 0.005 250);
+  --sidebar-foreground: oklch(0.18 0.02 260);
+  --sidebar-primary: oklch(0.55 0.16 240);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.94 0.015 240);
+  --sidebar-accent-foreground: oklch(0.18 0.02 260);
+  --sidebar-border: oklch(0.90 0.01 250);
+  --sidebar-ring: oklch(0.55 0.16 240);
+}
+
+.dark {
+  --radius: 0.625rem;
+  /* No fundo escuro o azul do logo fica um pouco mais claro, para não sumir. */
+  --brand-mark: #23508F;
+  --brand-mark-fg: #FFFFFF;
+  /* Globaltec dark palette */
+  --background: oklch(0.13 0.02 260);          /* #060B14 */
+  --foreground: oklch(0.98 0.005 255);         /* #F8FAFC */
+  --topbar: oklch(0.16 0.02 260);              /* #0B111D */
+  --card: oklch(0.20 0.025 260);               /* #111827 */
+  --card-alt: oklch(0.22 0.028 260);           /* #121C2B */
+  --card-foreground: oklch(0.98 0.005 255);
+  --popover: oklch(0.20 0.025 260);
+  --popover-foreground: oklch(0.98 0.005 255);
+  --primary: oklch(0.72 0.16 230);             /* #14B8FF cyan */
+  --primary-foreground: oklch(0.13 0.02 260);
+  --secondary: oklch(0.25 0.03 260);
+  --secondary-foreground: oklch(0.98 0.005 255);
+  --muted: oklch(0.22 0.025 260);
+  --muted-foreground: oklch(0.62 0.04 250);    /* #7184A3 */
+  --accent: oklch(0.25 0.03 260);
+  --accent-foreground: oklch(0.98 0.005 255);
+  --destructive: oklch(0.70 0.18 15);          /* #FB7185 */
+  --destructive-foreground: oklch(0.98 0.005 255);
+  --success: oklch(0.78 0.15 165);             /* #34D399 */
+  --warning: oklch(0.85 0.17 90);              /* #FACC15 */
+  --info: oklch(0.72 0.16 230);
+  --purple: oklch(0.72 0.16 295);              /* #A78BFA */
+  --orange: oklch(0.75 0.16 55);               /* #FB923C */
+  --border: oklch(0.30 0.04 250);              /* #1E2A3D */
+  --input: oklch(0.30 0.04 250);
+  --ring: oklch(0.72 0.16 230);
+  --chart-1: oklch(0.72 0.16 230);
+  --chart-2: oklch(0.78 0.15 165);
+  --chart-3: oklch(0.85 0.17 90);
+  --chart-4: oklch(0.72 0.16 295);
+  --chart-5: oklch(0.70 0.18 15);
+  --sidebar: oklch(0.14 0.02 260);             /* #070B13 */
+  --sidebar-foreground: oklch(0.98 0.005 255);
+  --sidebar-primary: oklch(0.72 0.16 230);
+  --sidebar-primary-foreground: oklch(0.13 0.02 260);
+  --sidebar-accent: oklch(0.20 0.025 260);
+  --sidebar-accent-foreground: oklch(0.98 0.005 255);
+  --sidebar-border: oklch(0.25 0.03 255);
+  --sidebar-ring: oklch(0.72 0.16 230);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Prevent horizontal page scroll.
+   "clip" em vez de "hidden": "hidden" transformava o body numa área de rolagem
+   própria e o topo fixo (sticky) parava de grudar ao rolar a página. */
+html, body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* Dark, discreet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); background-clip: padding-box; border: 2px solid transparent; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* Utility: truncate long text in table cells */
+.cell-truncate {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Movimento (Emil Kowalski)
+   --------------------------------------------------------------------------- */
+
+/* Todo botão encolhe 3% ao ser pressionado: o usuário sente que o clique foi
+   ouvido. Usa a propriedade "scale" (separada de "translate"/"transform"),
+   então não briga com o posicionamento dos elementos. Campos largos (selects,
+   células do calendário) ficam de fora com data-no-press. */
+button:not(:disabled):not([data-no-press]):not([role="combobox"]) {
+  transition-property: color, background-color, border-color, opacity, box-shadow, scale;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+button:not(:disabled):not([data-no-press]):not([role="combobox"]):active {
+  scale: 0.97;
+}
+
+/* Ações de teclado (Ctrl+B no menu lateral) acontecem na hora, sem animação. */
+html.instant-ui *,
+html.instant-ui *::before,
+html.instant-ui *::after {
+  transition: none !important;
+}
+
+/* Quem pede "reduzir movimento" no sistema vê só esmaecimentos: nada desliza,
+   cresce ou pulsa. Menos movimento, não zero. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+  button:active {
+    scale: 1 !important;
+  }
+}

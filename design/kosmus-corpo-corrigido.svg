@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 1024 1024" fill="none">
+<path id="braco-esquerdo" fill="#E8F3F9" d="M 316 598 L 316 672 C 316 735 330 782 350 806 C 360 820 350 838 322 836 C 270 832 236 784 236 716 C 236 646 266 594 296 580 C 310 574 316 584 316 598 Z"/>
+<path id="braco-direito" fill="#E8F3F9" d="M 716 598 L 716 672 C 716 735 702 782 682 806 C 672 820 682 838 710 836 C 762 832 796 784 796 716 C 796 646 766 594 736 580 C 722 574 716 584 716 598 Z"/>
+<defs><clipPath id="recorte"><path d="M 516 557 L 412 557 C 395 550 380 548 368 548 C 351.5 548 338 561.5 338 578 L 338 669 C 338 745 377.3 824.4 440.4 868.6 C 468 887.5 494 892 516 892 C 538 892 564 887.5 591.6 868.6 C 654.7 824.4 694 745 694 669 L 694 578 C 694 561.5 680.5 548 664 548 C 652 548 637 550 620 557 Z"/></clipPath></defs>
+<path id="tronco" fill="#E8F3F9" d="M 516 557 L 412 557 C 395 550 380 548 368 548 C 351.5 548 338 561.5 338 578 L 338 669 C 338 745 377.3 824.4 440.4 868.6 C 468 887.5 494 892 516 892 C 538 892 564 887.5 591.6 868.6 C 654.7 824.4 694 745 694 669 L 694 578 C 694 561.5 680.5 548 664 548 C 652 548 637 550 620 557 Z"/>
+<g id="detalhes" clip-path="url(#recorte)">
+<path id="vinco-esquerda" fill="none" stroke="#051222" stroke-width="36" stroke-linecap="butt" d="M 318 663 L 338 669 C 407.5 689 433 727 440.4 868.6 L 445.4 938.6"/>
+<path id="vinco-direita" fill="none" stroke="#051222" stroke-width="36" stroke-linecap="butt" d="M 714 663 L 694 669 C 624.5 689 599 727 591.6 868.6 L 586.6 938.6"/>
+<path id="faixa-ciano-esquerda" fill="#1BE6F5" d="M 338 669 C 407.5 689 433 727 440.4 868.6 C 377.3 824.4 338 745 338 669 Z"/>
+<path id="faixa-ciano-direita" fill="#1BE6F5" d="M 694 669 C 624.5 689 599 727 591.6 868.6 C 654.7 824.4 694 745 694 669 Z"/>
+<path id="painel-esquerdo" fill="#065988" d="M 338 680.25 C 404 702.5 424.9 737.8 433.65 865.6 C 377.3 824.4 338 745 338 680.25 Z"/>
+<path id="painel-direito" fill="#065988" d="M 694 680.25 C 628 702.5 607.1 737.8 598.35 865.6 C 654.7 824.4 694 745 694 680.25 Z"/>
+<rect id="linha-do-meio" x="507.5" y="640" width="17" height="254" fill="#051222"/>
+</g>
+<path id="gola-contorno" fill="#051222" d="M 414.12 548 A 102 102 0 1 0 617.88 548 Z"/>
+<path id="gola-ciano" fill="#63E3E1" d="M 428.14 548 A 88 88 0 1 0 603.86 548 Z"/>
+<path id="gola-azul" fill="#065988" d="M 439.16 548 A 77 77 0 1 0 592.84 548 Z"/>
+<circle id="encaixe-do-selo" cx="516" cy="737" r="74" fill="#051222"/>
+<circle id="selo-fundo" cx="516" cy="737" r="66" fill="#1F3F78"/>
+</svg>
